@@ -1,0 +1,14 @@
+/* public/style.css */
+body{font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;margin:24px;background:linear-gradient(135deg,#f6f8ff 0%,#fff 100%);color:#222}
+.container{max-width:760px;margin:0 auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.08)}
+h1{color:#0b4a83;margin-top:0}
+form{display:block}
+label{display:block;margin:12px 0;color:#4b5563}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:8px;background:#fbfdff}
+button{background:linear-gradient(90deg,#0b6fb8,#0b83b8);color:#fff;padding:10px 16px;border:none;border-radius:8px;cursor:pointer}
+button:hover{opacity:0.95}
+.result{margin-top:16px;padding:14px;border-radius:8px}
+.result.success{background:#f0fdf6;border:1px solid #bbf7d0;color:#065f46}
+.result.error{background:#fff1f2;border:1px solid #fecaca;color:#86181d}
+pre{background:#0b1220;color:#ecfeff;padding:12px;border-radius:6px;overflow:auto}
+.note{font-size:90%;color:#6b7280;margin-top:8px}

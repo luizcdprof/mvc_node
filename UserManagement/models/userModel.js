@@ -5,6 +5,8 @@
 //   ilustrativo. Em projetos reais você usaria bibliotecas como Mongoose
 //   (MongoDB) ou Sequelize (SQL) para definir esquemas e validar dados.
 // - Aqui usamos `String` apenas para indicar o tipo conceitualmente.
+// - O `userModel` não é usado para validação automática neste projeto; é
+//   apenas uma referência para os alunos entenderem os campos disponíveis.
 
 const userModel = {
     // Nome do usuário (string)

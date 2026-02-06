@@ -1,0 +1,13 @@
+{
+  "name": "usermanagement-demo",
+  "version": "1.0.0",
+  "description": "Demo MVC Node.js para primeira aula de backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cadastro de Usuário — MVC Demo</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Cadastro de Usuário</h1>
+      <p>Formulário de exemplo para a primeira aula. Tente cadastrar o mesmo <strong>nome</strong> duas vezes e veja a validação.</p>
+
+      <form id="userForm">
+        <label>Nome
+          <input type="text" name="name" required value="Aluno">
+        </label>
+        <label>Email
+          <input type="email" name="email" required value="aluno@exemplo.com">
+        </label>
+        <label>Senha
+          <input type="password" name="password" required value="123">
+        </label>
+        <button type="submit">Criar usuário</button>
+        <button type="button" id="listBtn">Listar usuários</button>
+      </form>
+
+      <div id="result" class="result note">Nenhuma requisição ainda.</div>
+      <p class="note">Observação: este exemplo usa um banco SQLite em memória durante a sessão do servidor.</p>
+    </div>
+
+      <script>
+      // Código cliente (JS): envia o formulário via `fetch` e mostra a resposta.
+      // Observação para alunos: `res.ok` indica que o HTTP status está na
+      // faixa 200-299; nosso servidor também devolve um `status` no corpo
+      // (success / error) para facilitar o parsing no front-end.
+      const form = document.getElementById('userForm');
+      const result = document.getElementById('result');
+    const listBtn = document.getElementById('listBtn');
+
+      function showResult(obj, ok=true){
+        result.className = 'result ' + (ok ? 'success' : 'error');
+        result.innerHTML = '<strong>' + (ok ? 'Sucesso' : 'Erro') + '</strong>' + '<pre>' + JSON.stringify(obj, null, 2) + '</pre>';
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const body = { name: fd.get('name'), email: fd.get('email'), password: fd.get('password') };
+
+        result.className = 'result note';
+        result.textContent = 'Enviando...';
+
+        try {
+          const res = await fetch('/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          // O servidor sempre retorna JSON com a forma { status, message }
+          const json = await res.json();
+          // Verificamos tanto o status HTTP (res.ok) quanto o campo `status`
+          // dentro do JSON. Isso ajuda a distinguir problemas de transporte
+          // (ex.: 500) de erros de negócio (ex.: nome duplicado).
+          if (res.ok && json.status === 'success') {
+            showResult(json.message, true);
+          } else {
+            showResult(json.message || 'Erro desconhecido', false);
+          }
+        } catch (err) {
+          // Erros na rede ou de CORS chegam aqui.
+          showResult({ error: err.message }, false);
+        }
+      });
+
+      // Botão para listar usuários existentes na sessão
+      listBtn.addEventListener('click', async () => {
+        result.className = 'result note';
+        result.textContent = 'Carregando lista...';
+        try {
+          const res = await fetch('/users');
+          const json = await res.json();
+          // Exemplo: json.message é um array de usuários.
+          if (res.ok && json.status === 'success') {
+            showResult(json.message, true);
+          } else {
+            showResult(json.message || 'Erro ao listar', false);
+          }
+        } catch (err) {
+          showResult({ error: err.message }, false);
+        }
+      });
+    </script>
+  </body>
+</html>
